@@ -459,7 +459,7 @@ export default function Lightbox({ matches, currentIndex, onClose, onNavigate })
               onClick={() => applyZoom(zoom - 0.5)}
               disabled={zoom <= MIN_ZOOM}
               aria-label="Zoom out"
-              className="min-h-[34px] min-w-[34px] rounded-md text-[#D96B27] hover:bg-white/10 disabled:opacity-35 flex items-center justify-center cursor-pointer disabled:cursor-not-allowed"
+              className="min-h-[34px] min-w-[34px] rounded-md text-white hover:bg-white/10 disabled:opacity-35 flex items-center justify-center cursor-pointer disabled:cursor-not-allowed"
             >
               <ZoomOut className="w-4 h-4" />
             </button>
@@ -477,7 +477,7 @@ export default function Lightbox({ matches, currentIndex, onClose, onNavigate })
               onClick={() => applyZoom(zoom + 0.5)}
               disabled={zoom >= MAX_ZOOM}
               aria-label="Zoom in"
-              className="min-h-[34px] min-w-[34px] rounded-md text-[#D96B27] hover:bg-white/10 disabled:opacity-35 flex items-center justify-center cursor-pointer disabled:cursor-not-allowed"
+              className="min-h-[34px] min-w-[34px] rounded-md text-white hover:bg-white/10 disabled:opacity-35 flex items-center justify-center cursor-pointer disabled:cursor-not-allowed"
             >
               <ZoomIn className="w-4 h-4" />
             </button>
@@ -492,7 +492,7 @@ export default function Lightbox({ matches, currentIndex, onClose, onNavigate })
               aria-label="Share photo"
               className="min-h-[40px] px-2.5 sm:px-3.5 bg-[#161616] hover:bg-[#222222] border border-white/12 text-white font-semibold text-xs rounded-lg flex items-center gap-1.5 cursor-pointer"
             >
-              <Share2 className="w-4 h-4 text-[#D96B27]" />
+              <Share2 className="w-4 h-4 text-white" />
               <span className="hidden sm:inline">Share</span>
             </button>
           )}
@@ -502,7 +502,7 @@ export default function Lightbox({ matches, currentIndex, onClose, onNavigate })
             download
             referrerPolicy="no-referrer"
             aria-label="Download Original"
-            className="min-h-[40px] px-3 sm:px-4 bg-[#D96B27] hover:bg-[#E67B36] text-white font-semibold text-xs rounded-lg flex items-center gap-1.5 transition-colors"
+            className="min-h-[40px] px-3 sm:px-4 bg-white hover:bg-[#E5E5E5] text-black font-semibold text-xs rounded-lg flex items-center gap-1.5 transition-colors"
           >
             <Download className="w-4 h-4" />
             <span className="hidden xs:inline sm:hidden">Save</span>
@@ -547,7 +547,7 @@ export default function Lightbox({ matches, currentIndex, onClose, onNavigate })
 
         {imgStatus === 'error' ? (
           <div className="bg-[#111111] border border-white/12 rounded-2xl p-6 text-center max-w-sm">
-            <ImageOff className="w-8 h-8 text-[#D96B27] mx-auto mb-3" />
+            <ImageOff className="w-8 h-8 text-white mx-auto mb-3" />
             <p className="text-sm font-semibold text-white mb-1">Preview failed to load</p>
             <p className="text-xs text-[#A1A1AA] mb-4">
               Google Drive may have rate-limited this preview request.
@@ -559,7 +559,7 @@ export default function Lightbox({ matches, currentIndex, onClose, onNavigate })
                   setImgStatus('loading');
                   setRetrySeed((s) => s + 1);
                 }}
-                className="min-h-[42px] px-4 bg-[#D96B27] hover:bg-[#E67B36] text-white font-semibold text-xs rounded-lg flex items-center gap-1.5 cursor-pointer"
+                className="min-h-[42px] px-4 bg-white hover:bg-[#E5E5E5] text-black font-semibold text-xs rounded-lg flex items-center gap-1.5 cursor-pointer"
               >
                 <RefreshCw className="w-3.5 h-3.5" />
                 <span>Retry</span>
@@ -570,7 +570,7 @@ export default function Lightbox({ matches, currentIndex, onClose, onNavigate })
                 rel="noopener noreferrer"
                 className="min-h-[42px] px-4 bg-[#1A1A1A] hover:bg-[#242424] border border-white/12 text-white font-semibold text-xs rounded-lg flex items-center gap-1.5"
               >
-                <ExternalLink className="w-3.5 h-3.5 text-[#D96B27]" />
+                <ExternalLink className="w-3.5 h-3.5 text-white" />
                 <span>Open in Drive</span>
               </a>
             </div>
@@ -606,7 +606,7 @@ export default function Lightbox({ matches, currentIndex, onClose, onNavigate })
           onClick={() => hasPrev && onNavigate(currentIndex - 1)}
           disabled={!hasPrev}
           aria-label="Previous photo"
-          className="hidden sm:flex absolute left-5 top-1/2 -translate-y-1/2 min-h-[48px] min-w-[48px] bg-[#141414]/90 hover:bg-[#D96B27] disabled:opacity-25 border border-white/15 text-white rounded-full items-center justify-center cursor-pointer disabled:cursor-not-allowed transition-colors"
+          className="hidden sm:flex absolute left-5 top-1/2 -translate-y-1/2 min-h-[48px] min-w-[48px] bg-[#141414]/90 hover:bg-white hover:text-black disabled:opacity-25 border border-white/15 text-white rounded-full items-center justify-center cursor-pointer disabled:cursor-not-allowed transition-colors"
         >
           <ChevronLeft className="w-5 h-5" />
         </button>
@@ -616,7 +616,7 @@ export default function Lightbox({ matches, currentIndex, onClose, onNavigate })
           onClick={() => hasNext && onNavigate(currentIndex + 1)}
           disabled={!hasNext}
           aria-label="Next photo"
-          className="hidden sm:flex absolute right-5 top-1/2 -translate-y-1/2 min-h-[48px] min-w-[48px] bg-[#141414]/90 hover:bg-[#D96B27] disabled:opacity-25 border border-white/15 text-white rounded-full items-center justify-center cursor-pointer disabled:cursor-not-allowed transition-colors"
+          className="hidden sm:flex absolute right-5 top-1/2 -translate-y-1/2 min-h-[48px] min-w-[48px] bg-[#141414]/90 hover:bg-white hover:text-black disabled:opacity-25 border border-white/15 text-white rounded-full items-center justify-center cursor-pointer disabled:cursor-not-allowed transition-colors"
         >
           <ChevronRight className="w-5 h-5" />
         </button>
@@ -631,7 +631,7 @@ export default function Lightbox({ matches, currentIndex, onClose, onNavigate })
           aria-label="Previous photo"
           className="min-h-[44px] px-4 bg-[#161616] hover:bg-[#222222] disabled:opacity-35 border border-white/12 text-white font-semibold text-xs rounded-lg flex items-center gap-1 cursor-pointer disabled:cursor-not-allowed"
         >
-          <ChevronLeft className="w-4 h-4 text-[#D96B27]" />
+          <ChevronLeft className="w-4 h-4 text-white" />
           <span>Prev</span>
         </button>
 
@@ -647,7 +647,7 @@ export default function Lightbox({ matches, currentIndex, onClose, onNavigate })
           className="min-h-[44px] px-4 bg-[#161616] hover:bg-[#222222] disabled:opacity-35 border border-white/12 text-white font-semibold text-xs rounded-lg flex items-center gap-1 cursor-pointer disabled:cursor-not-allowed"
         >
           <span>Next</span>
-          <ChevronRight className="w-4 h-4 text-[#D96B27]" />
+          <ChevronRight className="w-4 h-4 text-white" />
         </button>
       </div>
     </div>

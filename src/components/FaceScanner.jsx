@@ -418,33 +418,26 @@ export default function FaceScanner({
   }
 
   const isReadyToScan = modelsReady && cameraReady && !cameraError && !scanning;
-  const statusLabel = cameraError
-    ? 'CAMERA BLOCKED'
-    : !modelsReady
-      ? modelStage
-      : !cameraReady
-        ? 'STARTING CAMERA'
-        : scanning
-          ? 'ANALYZING FACE'
-          : 'CAMERA READY';
 
   return (
     <div className="min-h-dvh w-full bg-[#000000] text-[#FFFFFF] flex flex-col px-4 pt-[max(1rem,env(safe-area-inset-top))] pb-[max(1rem,env(safe-area-inset-bottom))] sm:px-6 sm:py-6">
       {/* Header */}
       <header className="max-w-md w-full mx-auto pb-4 sm:pb-5">
         <div className="flex items-center justify-between gap-3">
-          <div className="min-w-0">
-            <h1 className="font-display text-xl sm:text-2xl font-bold uppercase tracking-[-0.02em] leading-none text-white truncate">
-              Ceatherion 2026
-            </h1>
-            <p className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-[#A1A1AA] mt-1 truncate">
+          <div className="flex items-center gap-3 min-w-0">
+            <img
+              src="/cosc-logo.jpg"
+              alt="COSC Logo"
+              className="w-12 h-12 sm:w-14 sm:h-14 rounded-xl object-cover border border-white/10 shrink-0"
+            />
+            <p className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-[#A1A1AA] truncate">
               Photo Finder · Built by COSC
             </p>
           </div>
 
           {indexedPhotos > 0 && (
             <div className="shrink-0 px-2.5 py-1 rounded-full bg-[#121212] border border-white/12 font-mono text-[10px] uppercase tracking-[0.14em] text-[#D4D4D8]">
-              <span className="text-[#D96B27] font-semibold">{indexedPhotos}</span> Photos
+              <span className="text-white font-semibold">{indexedPhotos}</span> Photos
             </div>
           )}
         </div>
@@ -462,40 +455,16 @@ export default function FaceScanner({
               </span>
             </div>
 
-            <div className="flex items-center gap-2 shrink-0">
-              <button
-                type="button"
-                onClick={() => setFacingMode((m) => (m === 'user' ? 'environment' : 'user'))}
-                disabled={scanning}
-                aria-label="Switch front or back camera"
-                className="min-h-[38px] px-3 rounded-lg bg-[#161616] hover:bg-[#1F1F1F] active:bg-[#262626] disabled:opacity-45 border border-white/12 text-white text-xs font-medium flex items-center gap-1.5 cursor-pointer disabled:cursor-not-allowed transition-colors"
-              >
-                <SwitchCamera className="w-3.5 h-3.5 text-[#D96B27]" />
-                <span>Flip</span>
-              </button>
-
-              <span
-                className={`inline-flex items-center gap-1.5 font-mono text-[10px] font-medium uppercase tracking-[0.14em] px-2.5 py-1.5 rounded-lg border ${
-                  isReadyToScan
-                    ? 'border-[#D96B27]/40 text-[#F3A16B] bg-[#D96B27]/12'
-                    : cameraError
-                      ? 'border-red-500/40 text-red-300 bg-red-500/10'
-                      : 'border-white/12 text-[#A1A1AA] bg-[#141414]'
-                }`}
-              >
-                <span
-                  className={`w-1.5 h-1.5 rounded-full ${
-                    isReadyToScan
-                      ? 'bg-[#D96B27]'
-                      : cameraError
-                        ? 'bg-red-400'
-                        : 'bg-[#71717A] animate-pulse'
-                  }`}
-                  aria-hidden="true"
-                />
-                <span>{statusLabel}</span>
-              </span>
-            </div>
+            <button
+              type="button"
+              onClick={() => setFacingMode((m) => (m === 'user' ? 'environment' : 'user'))}
+              disabled={scanning}
+              aria-label="Switch front or back camera"
+              className="min-h-[38px] px-3 rounded-lg bg-[#161616] hover:bg-[#222222] active:bg-[#2A2A2A] disabled:opacity-45 border border-white/12 text-white text-xs font-medium flex items-center gap-1.5 cursor-pointer disabled:cursor-not-allowed transition-colors shrink-0"
+            >
+              <SwitchCamera className="w-3.5 h-3.5 text-white" />
+              <span>Flip</span>
+            </button>
           </div>
 
           {/* Camera viewport */}
@@ -531,7 +500,7 @@ export default function FaceScanner({
             {/* Loading overlay while camera or models warm up */}
             {!cameraError && (!cameraReady || !modelsReady) && (
               <div className="absolute inset-0 bg-[#0A0A0A]/92 backdrop-blur-xs flex flex-col items-center justify-center p-6 text-center">
-                <div className="w-12 h-12 rounded-full bg-[#161616] border border-white/12 flex items-center justify-center mb-3 text-[#D96B27]">
+                <div className="w-12 h-12 rounded-full bg-[#161616] border border-white/15 flex items-center justify-center mb-3 text-white">
                   <Camera className="w-5 h-5" />
                 </div>
                 <p className="font-mono text-xs font-medium uppercase tracking-[0.18em] text-white">
@@ -546,7 +515,7 @@ export default function FaceScanner({
             {/* Camera permission / hardware error state */}
             {cameraError && (
               <div className="absolute inset-0 bg-[#0A0A0A] flex flex-col items-center justify-center p-6 text-center">
-                <div className="w-12 h-12 rounded-full bg-red-500/12 border border-red-500/30 flex items-center justify-center mb-3 text-red-400">
+                <div className="w-12 h-12 rounded-full bg-[#161616] border border-white/20 flex items-center justify-center mb-3 text-white">
                   <AlertTriangle className="w-5 h-5" />
                 </div>
                 <p className="text-sm font-semibold text-white mb-1.5">Camera unavailable</p>
@@ -556,7 +525,7 @@ export default function FaceScanner({
                 <button
                   type="button"
                   onClick={() => setCameraAttempt((n) => n + 1)}
-                  className="min-h-[44px] px-5 bg-[#D96B27] hover:bg-[#E67B36] text-white font-semibold text-xs uppercase tracking-[0.14em] rounded-lg flex items-center gap-2 cursor-pointer transition-colors"
+                  className="min-h-[44px] px-5 bg-white hover:bg-[#E5E5E5] text-black font-semibold text-xs uppercase tracking-[0.14em] rounded-lg flex items-center gap-2 cursor-pointer transition-colors"
                 >
                   <RefreshCw className="w-3.5 h-3.5" />
                   <span>Retry Camera</span>
@@ -568,7 +537,7 @@ export default function FaceScanner({
           {scanError && (
             <div
               role="alert"
-              className="mt-3 bg-red-500/10 border border-red-500/30 text-red-200 text-xs px-3.5 py-2.5 rounded-xl leading-relaxed"
+              className="mt-3 bg-[#161616] border border-white/25 text-white text-xs px-3.5 py-2.5 rounded-xl leading-relaxed"
             >
               {scanError}
             </div>
@@ -609,14 +578,14 @@ export default function FaceScanner({
               type="button"
               onClick={handleScan}
               disabled={!isReadyToScan}
-              className="w-full min-h-[52px] bg-[#D96B27] hover:bg-[#E67B36] active:bg-[#C25C1E] disabled:bg-[#1E1E1E] disabled:text-[#666666] text-white font-semibold text-sm uppercase tracking-[0.14em] rounded-xl transition-colors flex items-center justify-center gap-2.5 cursor-pointer disabled:cursor-not-allowed"
+              className="w-full min-h-[52px] bg-white hover:bg-[#E5E5E5] active:bg-[#D4D4D4] disabled:bg-[#1E1E1E] disabled:text-[#666666] text-black font-semibold text-sm uppercase tracking-[0.14em] rounded-xl transition-colors flex items-center justify-center gap-2.5 cursor-pointer disabled:cursor-not-allowed"
             >
               <ScanFace className="w-4 h-4" />
               <span>{scanning ? scanPhase || 'Scanning...' : 'Scan Face'}</span>
             </button>
 
             <div className="flex items-center justify-center gap-1.5 text-[11px] text-[#8E8E93] text-center pt-0.5">
-              <ShieldCheck className="w-3.5 h-3.5 text-[#D96B27] shrink-0" aria-hidden="true" />
+              <ShieldCheck className="w-3.5 h-3.5 text-white/75 shrink-0" aria-hidden="true" />
               <span>On-device AI · Your selfie never leaves this device</span>
             </div>
           </div>
@@ -625,8 +594,25 @@ export default function FaceScanner({
 
       {/* Footer */}
       <footer className="max-w-md w-full mx-auto pt-4 text-center">
-        <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#666666]">
-          Canara Open Source Community · Learn · Build · Share
+        <p className="font-mono text-[11px] tracking-[0.08em] text-[#8E8E93]">
+          Clicked by{' '}
+          <a
+            href="https://www.instagram.com/prath.amm_/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-white hover:underline underline-offset-4 transition-colors"
+          >
+            @prath.amm_
+          </a>{' '}
+          &amp;{' '}
+          <a
+            href="https://www.instagram.com/sonal_chc_/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-white hover:underline underline-offset-4 transition-colors"
+          >
+            @sonal_chc_
+          </a>
         </p>
       </footer>
     </div>
